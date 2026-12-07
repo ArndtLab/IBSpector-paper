@@ -1,0 +1,18 @@
+# Figures
+*.pdf
+*.png
+
+# Fit results (e.g. result-j12, result-jaggYRI, result-j3-deg2-10)
+result-*
+
+# Segment files (e.g. seg-mat, seg-3-deg2, segs7.tsv)
+seg-*
+segs*.tsv
+
+# Lock files created by the scheduling scripts
+.io_lock
+
+# Python cache and virtual environment
+__pycache__/
+*.pyc
+hn-compare/hnenv/

@@ -1,0 +1,24 @@
+Bug detected in lib/msprime.c at line 7694. Please report this issue on GitHub, ideally with a reproducible example. (https://github.com/tskit-dev/msprime/issues)
+ERROR: LoadError: failed process: Process(`/project/minus3-simulation/msprime_env/bin/python /project/minus3-simulation/code/fit-and-plot/detectability/simulate.py`, ProcessSignaled(6)) [0]
+
+Stacktrace:
+ [1] pipeline_error
+   @ ./process.jl:610 [inlined]
+ [2] run(::Cmd; wait::Bool)
+   @ Base ./process.jl:525
+ [3] run
+   @ ./process.jl:522 [inlined]
+ [4] run_msprime(job::@NamedTuple{mu::Float64, rho::Float64, times::Vector{Float64}, sizes::Vector{Float64}, seed::Int64, L::Int64, reps::Int64})
+   @ Main /project/minus3-simulation/code/fit-and-plot/detectability/simulate.jl:20
+ [5] top-level scope
+   @ /project/minus3-simulation/code/fit-and-plot/detectability/simulate.jl:35
+ [6] include(mod::Module, _path::String)
+   @ Base ./Base.jl:309
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:344
+ [8] _start()
+   @ Base ./client.jl:577
+in expression starting at /project/minus3-simulation/code/fit-and-plot/detectability/simulate.jl:35
+generic
+/project/minus3-simulation/code/fit-and-plot/Project.toml
+1

@@ -1,0 +1,11 @@
+[deps]
+Arrow = "69666777-d1a9-59fb-9406-91d4454c9d45"
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+FASTX = "c2308a5c-f048-11e8-3e8a-31650f418d12"
+ParseHelper = "fbcfa692-705a-4950-8842-cafa1b662c43"
+PyPlot = "d330b81b-6aea-500a-939a-2ce795aea3ee"
+SQLite = "0aa819cd-b072-5ff4-a722-6bc24af294d9"
+
+[sources]
+ParseHelper = {path = "/project/HetDisterPublication/human/modules/ParseHelper.jl"}

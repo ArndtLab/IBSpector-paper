@@ -1,0 +1,133 @@
+Interval afbot [70000.0, 200000.0]:
+  EUR: n=525 mean=1.231e+05 std=1.036e+04 median=1.235e+05
+  EAS: n=511 mean=1.249e+05 std=1.053e+04 median=1.252e+05
+  AMR: n=352 mean=1.244e+05 std=1.018e+04 median=1.244e+05
+  SAS: n=513 mean=1.22e+05 std=1.103e+04 median=1.221e+05
+  AFR: n=685 mean=1.249e+05 std=8238 median=1.251e+05
+  global: n=2586 mean=1.239e+05 std=1.006e+04 median=1.241e+05
+  global_nonAFR: n=1901 mean=1.235e+05 std=1.061e+04 median=1.237e+05
+  Pairwise z-scores (raw mean/std):
+    EUR vs EAS: z_mean=-0.1245
+    EUR vs AMR: z_mean=-0.08737
+    EUR vs SAS: z_mean=0.07513
+    EUR vs AFR: z_mean=-0.1354
+    EAS vs AMR: z_mean=0.03892
+    EAS vs SAS: z_mean=0.1952
+    EAS vs AFR: z_mean=0.003526
+    AMR vs SAS: z_mean=0.1603
+    AMR vs AFR: z_mean=-0.03992
+    SAS vs AFR: z_mean=-0.2128
+    AFR vs global_nonAFR: z_mean=0.1019
+
+Interval afgr [10000.0, 50000.0]:
+  EUR: n=525 mean=2.745e+04 std=2259 median=2.726e+04
+  EAS: n=513 mean=2.782e+04 std=2536 median=2.765e+04
+  AMR: n=353 mean=2.673e+04 std=2723 median=2.656e+04
+  SAS: n=516 mean=2.767e+04 std=2696 median=2.735e+04
+  AFR: n=686 mean=2.412e+04 std=1785 median=2.414e+04
+  global: n=2593 mean=2.659e+04 std=2809 median=2.643e+04
+  global_nonAFR: n=1907 mean=2.748e+04 std=2571 median=2.722e+04
+  Pairwise z-scores (raw mean/std):
+    EUR vs EAS: z_mean=-0.1075
+    EUR vs AMR: z_mean=0.2028
+    EUR vs SAS: z_mean=-0.06298
+    EUR vs AFR: z_mean=1.156
+    EAS vs AMR: z_mean=0.291
+    EAS vs SAS: z_mean=0.0388
+    EAS vs AFR: z_mean=1.191
+    AMR vs SAS: z_mean=-0.2451
+    AMR vs AFR: z_mean=0.8016
+    SAS vs AFR: z_mean=1.097
+    AFR vs global_nonAFR: z_mean=-1.071
+
+Interval ooabo [2000.0, 10000.0]:
+  EUR: n=525 mean=3303 std=114.6 median=3300
+  EAS: n=512 mean=2985 std=105.6 median=2967
+  AMR: n=353 mean=3338 std=210.8 median=3363
+  SAS: n=514 mean=3225 std=125.3 median=3221
+  AFR: n=691 mean=4368 std=592.6 median=4329
+  global: n=2595 mean=3513 std=621.9 median=3301
+  global_nonAFR: n=1904 mean=3203 std=195.2 median=3218
+  Pairwise z-scores (raw mean/std):
+    EUR vs EAS: z_mean=2.04
+    EUR vs AMR: z_mean=-0.1454
+    EUR vs SAS: z_mean=0.4596
+    EUR vs AFR: z_mean=-1.765
+    EAS vs AMR: z_mean=-1.496
+    EAS vs SAS: z_mean=-1.464
+    EAS vs AFR: z_mean=-2.298
+    AMR vs SAS: z_mean=0.4604
+    AMR vs AFR: z_mean=-1.638
+    SAS vs AFR: z_mean=-1.888
+    AFR vs global_nonAFR: z_mean=1.868
+
+Interval ooagr [300.0, 2000.0]:
+  EUR: n=525 mean=672.1 std=102.8 median=658
+  EAS: n=512 mean=564.4 std=57.68 median=564.9
+  AMR: n=267 mean=703.5 std=138.4 median=699.3
+  SAS: n=514 mean=745.8 std=113.7 median=732.1
+  AFR: n=82 mean=1022 std=317.8 median=1013
+  global: n=1900 mean=682.5 std=155.6 median=657.8
+  global_nonAFR: n=1818 mean=667.2 std=124 median=650.9
+  Pairwise z-scores (raw mean/std):
+    EUR vs EAS: z_mean=0.9129
+    EUR vs AMR: z_mean=-0.1825
+    EUR vs SAS: z_mean=-0.4806
+    EUR vs AFR: z_mean=-1.049
+    EAS vs AMR: z_mean=-0.9275
+    EAS vs SAS: z_mean=-1.422
+    EAS vs AFR: z_mean=-1.418
+    AMR vs SAS: z_mean=-0.2357
+    AMR vs AFR: z_mean=-0.9199
+    SAS vs AFR: z_mean=-0.8197
+    AFR vs global_nonAFR: z_mean=1.041
+
+Boundary population sizes (Nt at interval endpoints):
+  t = 300.0:
+    EUR: n=525 mean=1.552e+04 std=5643 median=1.455e+04
+    EAS: n=512 mean=2.108e+04 std=1.042e+04 median=1.825e+04
+    AMR: n=353 mean=1.383e+04 std=1.002e+04 median=1.302e+04
+    SAS: n=514 mean=4.13e+05 std=6.23e+06 median=1.96e+04
+    AFR: n=685 mean=1.538e+04 std=8632 median=1.348e+04
+    global: n=2589 mean=9.527e+04 std=2.778e+06 median=1.461e+04
+    global_nonAFR: n=1904 mean=1.24e+05 std=3.24e+06 median=1.66e+04
+  t = 2000.0:
+    EUR: n=525 mean=3239 std=148.4 median=3245
+    EAS: n=512 mean=2518 std=89.56 median=2518
+    AMR: n=353 mean=3836 std=813 median=3778
+    SAS: n=514 mean=3265 std=170 median=3277
+    AFR: n=685 mean=1.304e+04 std=1505 median=1.312e+04
+    global: n=2589 mean=5777 std=4456 median=3333
+    global_nonAFR: n=1904 mean=3163 std=582.1 median=3207
+  t = 10000.0:
+    EUR: n=525 mean=2.668e+04 std=846.8 median=2.661e+04
+    EAS: n=512 mean=2.62e+04 std=720.8 median=2.614e+04
+    AMR: n=353 mean=2.732e+04 std=1195 median=2.73e+04
+    SAS: n=514 mean=2.667e+04 std=815.9 median=2.661e+04
+    AFR: n=685 mean=3.06e+04 std=1770 median=3.033e+04
+    global: n=2589 mean=2.771e+04 std=2124 median=2.703e+04
+    global_nonAFR: n=1904 mean=2.667e+04 std=958.6 median=2.656e+04
+  t = 50000.0:
+    EUR: n=525 mean=1.617e+04 std=456.6 median=1.625e+04
+    EAS: n=512 mean=1.63e+04 std=524.7 median=1.636e+04
+    AMR: n=353 mean=1.62e+04 std=879.3 median=1.627e+04
+    SAS: n=514 mean=1.618e+04 std=637.1 median=1.626e+04
+    AFR: n=685 mean=1.625e+04 std=330.6 median=1.628e+04
+    global: n=2589 mean=1.623e+04 std=559.9 median=1.628e+04
+    global_nonAFR: n=1904 mean=1.622e+04 std=621.8 median=1.629e+04
+  t = 70000.0:
+    EUR: n=525 mean=1.617e+04 std=456.6 median=1.625e+04
+    EAS: n=512 mean=1.63e+04 std=524.7 median=1.636e+04
+    AMR: n=353 mean=1.627e+04 std=663.8 median=1.627e+04
+    SAS: n=514 mean=1.621e+04 std=628.4 median=1.626e+04
+    AFR: n=685 mean=1.625e+04 std=330.6 median=1.628e+04
+    global: n=2589 mean=1.624e+04 std=515.5 median=1.628e+04
+    global_nonAFR: n=1904 mean=1.623e+04 std=567.5 median=1.629e+04
+  t = 200000.0:
+    EUR: n=525 mean=4.26e+04 std=4496 median=4.241e+04
+    EAS: n=512 mean=4.336e+04 std=4955 median=4.277e+04
+    AMR: n=353 mean=4.281e+04 std=5037 median=4.232e+04
+    SAS: n=514 mean=4.178e+04 std=4868 median=4.151e+04
+    AFR: n=685 mean=4.307e+04 std=3892 median=4.283e+04
+    global: n=2589 mean=4.274e+04 std=4624 median=4.241e+04
+    global_nonAFR: n=1904 mean=4.262e+04 std=4856 median=4.228e+04
