@@ -1,0 +1,17 @@
+# Python environment used for msprime simulations.
+# Frozen from /project/minus3-simulation/msprime_env (Python 3.12.8).
+# Recreate with:
+#   python3.12 -m venv msprime_env
+#   msprime_env/bin/pip install -r requirements-simulations.txt
+attrs==26.1.0
+demes==0.2.3
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+msprime==1.4.1
+newick==1.11.0
+numpy==2.4.6
+referencing==0.37.0
+rpds-py==0.30.0
+ruamel.yaml==0.19.1
+tskit==1.0.3
+typing_extensions==4.15.0

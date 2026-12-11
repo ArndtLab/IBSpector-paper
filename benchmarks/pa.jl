@@ -58,7 +58,7 @@ for id in sets
         murho = round(mu/rho, sigdigits=3)
         fig.suptitle(label*" (n=$(nsamples)) μ/ρ=$murho")
 
-        aic = map(i->2*res.fits[i].nepochs - 2res.fits[i].lp, 1:length(res.fits))
+        aic = map(i->4*res.fits[i].nepochs - 2res.fits[i].lp, 1:length(res.fits))
         best_aic = 1
         maxlp = res.fits[1].lp
         for i in eachindex(aic)

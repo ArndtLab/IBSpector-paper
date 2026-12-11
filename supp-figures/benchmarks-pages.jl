@@ -37,6 +37,27 @@ res_label = "fit-results"
 ready = filter(id -> isfile(joinpath(out_path, id, res_label)) && isfile(joinpath(out_path, id, "scores")), sets)
 println("To be computed: $(length(sets) - length(ready))")
 
+# RMSE as in Terhorst 2025 (phlash, SizeHistory.squared_l2 with log=True):
+# sqrt of the integral of (ln N̂(t) - ln N(t))^2 d(ln t) from t_lo to T, computed exactly
+# on the merged breakpoints of both piecewise-constant histories.
+# th: true history (columns time, N; N constant on [time_i, time_{i+1}));
+# para: IBSpector parameters [L, N0, T1, N1, ...], see IBSpector.Spectra.getts.
+# the original squared_l2 function might actually neglect the history before
+# 10 generations (unclear from the versions stated)
+function rmse_log(th, para; T = 1e6, tlo_cap = 1.0)
+    bps = [IBSpector.Spectra.getts(para, j) for j in 2:length(para)÷2] # epoch boundaries
+    tlo = min(tlo_cap, minimum(filter(>(0), bps); init = Inf))
+    grid = sort(unique([tlo; filter(t -> tlo < t < T, [th.time; bps]); T]))
+    s = 0.0
+    for i in 1:length(grid)-1
+        a, b = grid[i], grid[i+1]
+        nhat = IBSpector.Spectra.Nt(sqrt(a * b), para)
+        ntrue = th.N[max(1, searchsortedlast(th.time, a))] # truth taken constant before th.time[1]
+        s += (log(nhat) - log(ntrue))^2 * log(b / a)
+    end
+    return sqrt(s)
+end
+
 function plot_row(id, ax)
     result = joinpath(out_path,id,res_label)
     score = joinpath(out_path,id,"scores")
@@ -59,11 +80,12 @@ function plot_row(id, ax)
 
     th = CSV.read(joinpath(out_path, id, "true_history.tsv"), DataFrame; delim="\t")
     scores = deserialize(score)[best.nepochs]
+    rmse = rmse_log(th, get_para(best))
 
     murho = round(mu/rho, sigdigits=3)
     ax[2].set_title(label*" (n=$(nsamples)) μ/ρ=$murho")
 
-    aic = map(i->2*res.fits[i].nepochs - 2res.fits[i].lp, 1:length(res.fits))
+    aic = map(i->4*res.fits[i].nepochs - 2res.fits[i].lp, 1:length(res.fits))
     best_aic = 1
     maxlp = res.fits[1].lp
     for i in eachindex(aic)
@@ -87,7 +109,7 @@ function plot_row(id, ax)
     ax[3].text(0.05, 0.2, "TV = $(round(scores.tv, sigdigits=3))";
         transform=ax[3].transAxes, ha="left", va="top"
     )
-    ax[3].text(0.05, 0.1, "RMSE = $(round(scores.rmse, sigdigits=3))";
+    ax[3].text(0.05, 0.1, "RMSE = $(round(rmse, sigdigits=3))";
         transform=ax[3].transAxes, ha="left", va="top"
     )
 
@@ -113,15 +135,20 @@ function plot_row(id, ax)
     ax[3].set_ylabel("density of counts")
     ax[3].spines.top.set_visible(false)
     ax[3].spines.right.set_visible(false)
+
+    return (; scenario = label, n = nsamples, nepochs = best.nepochs,
+        rmse_old = scores.rmse, rmse_new = rmse, tv = scores.tv)
 end
 
+rows = DataFrame()
 for (page, ids) in enumerate(Iterators.partition(ready, rows_per_page))
     nrows = length(ids)
     fig, ax = subplots(nrows, 3; figsize=(page_w, nrows * row_h), squeeze=false,
         gridspec_kw=Dict("wspace"=>0.4, "hspace"=>0.6))
     for (i, id) in enumerate(ids)
-        plot_row(id, ax[i, :])
+        push!(rows, plot_row(id, ax[i, :]))
     end
     savefig("benchmarks-$page.pdf", bbox_inches = "tight")
     close()
 end
+CSV.write("benchmarks-rmse.csv", rows)

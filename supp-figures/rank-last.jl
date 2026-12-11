@@ -102,7 +102,8 @@ end
 
 # Rank plot of the individuals whose superpopulation is in `sups`, coloured and
 # labelled by population (same style as rank-last-sas-amr.jl). The positions of
-# the 10 largest jumps in the ranking are appended to rank-last.txt under `panelname`.
+# the 10 largest jumps in the ranking, with their scores and position/total (in %),
+# are appended to rank-last.txt under `panelname`.
 function plot_rank(ax, sizes, pops, suppop, poplabel, sups; panelname, ylabel, ncol=7, legend=true)
     Ns = []
     uns = []
@@ -132,15 +133,21 @@ function plot_rank(ax, sizes, pops, suppop, poplabel, sups; panelname, ylabel, n
 
     deltas = diff(Ns) ./ sqrt.((uns .- Ns)[1:end-1].^2 .+ (Ns .- lns)[2:end].^2)
     jump = []
+    scores = []
     for _ in 1:10
         a = argmax(deltas)
         push!(jump, a)
+        push!(scores, deltas[a])
         deltas[a] = -Inf
     end
+    total = length(Ns)
     open("rank-last.txt", "a") do io
         println(io, "Panel: $panelname")
-        println(io, "splits $jump")
-        println(io, "total: $(length(Ns))")
+        println(io, "total: $total")
+        @printf(io, "%8s %10s %10s\n", "position", "score", "percent")
+        for (a, sc) in zip(jump, scores)
+            @printf(io, "%8d %10.3f %9.2f%%\n", a, sc, 100 * a / total)
+        end
         println(io, "\n")
     end
 
